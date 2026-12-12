@@ -3,7 +3,7 @@ title: TTS Study Assistant
 date: 2024-01-15
 draft: false
 featured: true
-lastmod: 2026-11-24T18:00:00Z
+lastmod: 2026-12-12T12:00:00Z
 description: "A Chrome and Firefox extension for saving, organizing, and listening to notes from any webpage, backed by a Go/Fiber API and a React admin panel."
 status: live
 categories: [Developer Tools, Programming]
@@ -100,6 +100,6 @@ without parsing URLs on every query.
 ## Links
 
 - [GitHub](https://github.com/pratts/tts-study-assistant.git)
-- [Chrome Web Store listing](https://www.tidylnk.com/1RucaU)
+- [Chrome Web Store listing](https://chromewebstore.google.com/detail/tts-study-assistant/lpnchhblldgnnjgmkbmanggilffhbnnp)
 - [Firefox Add-ons listing](https://addons.mozilla.org/firefox/addon/tts-study-assistant/)
 - [Admin panel](https://tts-study-assistant.vercel.app/)
