@@ -3,7 +3,7 @@ title: tocli
 date: 2026-09-17
 draft: false
 featured: true
-lastmod: 2026-10-14T12:13:50Z
+lastmod: 2026-12-12T12:00:00Z
 description: "A terminal BitTorrent client with a process-per-torrent architecture, where every command works as a scriptable one-shot invocation or an interactive TUI."
 status: maintained
 categories: [Developer Tools, Systems]
@@ -45,6 +45,12 @@ any reason. That's a direct kernel guarantee rather than an inference, so a
 second process can never start downloading into the same directory while
 another one already is, even in the narrow window right after a crash.
 
+A crash also shouldn't be a mystery: `list` and the dashboard show the last
+error from a crashed torrent's latest run and where its log is. A pause that
+arrives while a torrent is still starting up is now recorded as a pause rather
+than leaving it marked as crashed, and download rate and peers are shown only
+for torrents that are actually running.
+
 ## One listen port for every torrent, silently
 
 Every `internal/engine.Run` process pinned its BitTorrent listen port to the
@@ -63,6 +69,9 @@ where a user would actually see it, `list`/`list --json` and the dashboard's
 status column, rather than only in `log.txt`. A claimed port releases
 through the same paths that already release the per-torrent lock: normal
 completion, the pause handler, and deferred cleanup on an early failure.
+Those paths all depend on the process getting to run them, so a panic,
+`kill -9` or reboot used to keep a port taken for good. Claiming a port now
+first drops any claim whose holder no longer has its per-torrent lock.
 
 A follow-up bug slipped through that first fix. When a torrent fell back to
 an "OS-assigned" port (the range was exhausted, or no range was configured
